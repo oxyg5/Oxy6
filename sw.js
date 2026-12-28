@@ -1,4 +1,4 @@
-var C='o6-1045154c',F=['./','index.html','c.html','d.bin','icon.png'];
+var C='o6-f6983c93',F=['./','index.html','c.html','d.bin','icon.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return Promise.all(F.map(function(u){return fetch(u,{cache:'reload'}).then(function(r){if(!r.ok)throw u;return c.put(u,r)})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('o6-')===0&&x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){if(e.request.method!=='GET'||e.request.url.indexOf(self.registration.scope)!==0)return;e.respondWith(caches.open(C).then(function(c){return c.match(e.request,{ignoreSearch:true})}).then(function(r){return r||fetch(e.request)}))});
