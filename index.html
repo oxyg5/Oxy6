@@ -8,7 +8,7 @@ function hx(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=
 function th(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return(x<16?'0':'')+x.toString(16)}).join('')}
 function g(){try{return localStorage.getItem('o6k')}catch(e){return null}}
 function data(){return B?Promise.resolve(B):fetch('d.bin').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){return B=b})}
-function open(raw){return data().then(function(b){return C.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(q){return C.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},q,new Uint8Array(b,12))})}).then(function(p){var t=new TextDecoder().decode(p);document.open();document.write(t);document.close()})}
+function open(raw){return data().then(function(b){return C.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(q){return C.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},q,new Uint8Array(b,12))})}).then(function(p){var t=new TextDecoder().decode(p);t=t.replace('</title>',function(){return '</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="منغوليا"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="apple-touch-icon" href="'+V+'"><link rel="icon" href="'+V+'">'});document.open();document.write(t);document.close()})}
 function ask(){k.hidden=false}
 var T;function sh(){if(k.value&&!k.disabled&&k.value.toLowerCase().replace(/[^a-z0-9]/g,'').length!==16)k.className='no'}
 k.addEventListener('change',sh);k.addEventListener('keydown',function(e){if(e.key==='Enter')sh()});
